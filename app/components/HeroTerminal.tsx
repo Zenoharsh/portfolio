@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { experiences, profile, projects, sections, techStack } from "../data/content";
 import { copyText, scrollToSection, showProject } from "../lib/actions";
+import { getTheme, setTheme, toggleTheme } from "../lib/theme";
 
 interface Line {
   id: number;
@@ -21,20 +22,21 @@ const COMMANDS: Record<string, string> = {
   contact: "how to reach me",
   email: "copy my email address",
   goto: "goto <section> — scroll to a section",
+  theme: "theme [light|dark] — switch the site theme",
   clear: "clear the terminal",
 };
 
 const SUGGESTIONS = ["help", "projects", "skills", "contact"];
 
-const green = "text-[#00ea64]";
-const dim = "text-white/45";
+const accentText = "text-accent";
+const dim = "text-ink/55";
 
 function Prompt() {
   return (
     <span className="select-none whitespace-nowrap mr-2">
-      <span className={green}>visitor</span>
+      <span className={accentText}>visitor</span>
       <span className={dim}>@</span>
-      <span className="text-[#a3e635]">harsh</span>
+      <span className="text-ink/85">harsh</span>
       <span className={dim}>:~$</span>
     </span>
   );
@@ -52,8 +54,8 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
           <div className="grid grid-cols-[auto_1fr] gap-x-4">
             {Object.entries(COMMANDS).map(([name, desc]) => (
               <div key={name} className="contents">
-                <span className={green}>{name}</span>
-                <span className="text-white/60">{desc}</span>
+                <span className={accentText}>{name}</span>
+                <span className="text-ink/60">{desc}</span>
               </div>
             ))}
           </div>
@@ -65,7 +67,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
       return {
         output: (
           <p>
-            <span className="text-white">{profile.name}</span> — full-stack &amp; AI developer in{" "}
+            <span className="text-ink">{profile.name}</span> — full-stack &amp; AI developer in{" "}
             {profile.location}. Dual-degree student (B.Tech @ NSUT, BS @ IIT Madras) who builds RAG
             agents, ML pipelines and the web apps around them.
           </p>
@@ -79,8 +81,8 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
           <div className="space-y-1">
             {Object.entries(techStack).map(([category, items]) => (
               <p key={category}>
-                <span className="text-[#a3e635]">{category}:</span>{" "}
-                <span className="text-white/70">{items.map((s) => s.name).join(", ")}</span>
+                <span className="text-ink/90">{category}:</span>{" "}
+                <span className="text-ink/70">{items.map((s) => s.name).join(", ")}</span>
               </p>
             ))}
           </div>
@@ -100,7 +102,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
                 className="group flex w-full gap-3 text-left cursor-pointer"
               >
                 <span className={dim}>{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-white/75 group-hover:text-[#00ea64] group-hover:underline underline-offset-4 transition-colors">
+                <span className="text-ink/75 group-hover:text-accent group-hover:underline underline-offset-4 transition-colors">
                   {p.title}
                 </span>
               </button>
@@ -121,7 +123,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
         return { output: <p className="text-red-400/90">usage: open &lt;1-{projects.length} | id&gt;</p> };
       }
       showProject(project.id);
-      return { output: <p>opening <span className={green}>{project.title}</span> …</p> };
+      return { output: <p>opening <span className={accentText}>{project.title}</span> …</p> };
     }
 
     case "experience":
@@ -131,8 +133,8 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
           <div className="space-y-1">
             {experiences.map((e) => (
               <p key={e.company}>
-                <span className="text-white/85">{e.role}</span>{" "}
-                <span className={dim}>@</span> <span className="text-[#a3e635]">{e.company}</span>{" "}
+                <span className="text-ink/85">{e.role}</span>{" "}
+                <span className={dim}>@</span> <span className="text-ink/90">{e.company}</span>{" "}
                 <span className={dim}>({e.date})</span>
               </p>
             ))}
@@ -150,7 +152,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
                 key={r.href}
                 href={r.href}
                 download
-                className="block text-white/75 hover:text-[#00ea64] hover:underline underline-offset-4"
+                className="block text-ink/75 hover:text-accent hover:underline underline-offset-4"
               >
                 ↓ {r.label}
               </a>
@@ -164,7 +166,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
       return {
         output: (
           <div>
-            <a href={`mailto:${profile.email}`} className="block hover:text-[#00ea64] hover:underline underline-offset-4">
+            <a href={`mailto:${profile.email}`} className="block hover:text-accent hover:underline underline-offset-4">
               <span className={dim}>email&nbsp;&nbsp;&nbsp;&nbsp;</span> {profile.email}
             </a>
             {profile.socials.map((s) => (
@@ -173,7 +175,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block hover:text-[#00ea64] hover:underline underline-offset-4"
+                className="block hover:text-accent hover:underline underline-offset-4"
               >
                 <span className={dim}>{s.label.toLowerCase().padEnd(9, " ")}</span>{" "}
                 {s.href.replace(/^https:\/\/(www\.)?/, "")}
@@ -185,7 +187,7 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
 
     case "email":
       void copyText(profile.email);
-      return { output: <p>copied <span className={green}>{profile.email}</span> to clipboard</p> };
+      return { output: <p>copied <span className={accentText}>{profile.email}</span> to clipboard</p> };
 
     case "goto":
     case "cd": {
@@ -203,6 +205,15 @@ function run(raw: string): { output: ReactNode; clear?: boolean } {
       }
       scrollToSection(section.id);
       return { output: <p>→ {section.label.toLowerCase()}</p> };
+    }
+
+    case "theme": {
+      if (arg && arg !== "light" && arg !== "dark") {
+        return { output: <p className="text-red-400">usage: theme [light|dark]</p> };
+      }
+      if (arg === "light" || arg === "dark") setTheme(arg);
+      else toggleTheme();
+      return { output: <p>theme → <span className={accentText}>{arg || getTheme()}</span></p> };
     }
 
     case "clear":
@@ -318,7 +329,7 @@ export default function HeroTerminal() {
       const match = Object.keys(COMMANDS).find((c) => c.startsWith(value.trim().toLowerCase()));
       if (match) {
         e.preventDefault();
-        setValue(match === "open" || match === "goto" ? `${match} ` : match);
+        setValue(match === "open" || match === "goto" || match === "theme" ? `${match} ` : match);
       }
     } else if (e.key === "l" && e.ctrlKey) {
       e.preventDefault();
@@ -333,14 +344,15 @@ export default function HeroTerminal() {
         // Click anywhere to focus, unless the visitor is selecting text
         if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true });
       }}
-      className="hero-subtitle group relative w-full rounded-2xl border border-white/10 bg-[#0a0a0a]/85 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.55)] overflow-hidden transition-colors duration-300 focus-within:border-[#00ea64]/40 cursor-text"
+      data-theme="dark"
+      className="hero-subtitle group relative w-full rounded-2xl border border-ink/10 bg-surface text-ink shadow-[0_2px_4px_rgb(0_0_0/0.06),0_24px_56px_-20px_rgb(0_0_0/0.45)] overflow-hidden transition-colors duration-300 focus-within:border-accent/40 cursor-text"
     >
       {/* Title bar */}
-      <div className="flex items-center gap-2 px-4 h-10 border-b border-white/[0.07] bg-white/[0.02]">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
-        <span className="flex-1 text-center text-[11px] font-mono text-white/35 tracking-wide pr-10">
+      <div className="flex items-center gap-2 px-4 h-10 border-b border-ink/[0.07] bg-ink/[0.02]">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
+        <span className="flex-1 text-center text-[11px] font-mono text-ink/55 tracking-wide pr-10">
           visitor@harsh — portfolio
         </span>
       </div>
@@ -348,13 +360,13 @@ export default function HeroTerminal() {
       {/* Body */}
       <div
         ref={bodyRef}
-        className="hide-scrollbar h-[300px] overflow-y-auto px-4 py-3 font-mono text-[12.5px] leading-[1.7] text-white/70"
+        className="hide-scrollbar h-[300px] overflow-y-auto px-4 py-3 font-mono text-[12.5px] leading-[1.7] text-ink/70"
       >
         {lines.map((line) =>
           line.kind === "input" ? (
             <div key={line.id} className="flex">
               <Prompt />
-              <span className="text-white/90 break-all">{line.content}</span>
+              <span className="text-ink/90 break-all">{line.content}</span>
             </div>
           ) : (
             <div key={line.id} className="mb-2">
@@ -377,10 +389,10 @@ export default function HeroTerminal() {
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
-              className="flex-1 min-w-0 bg-transparent text-white/90 caret-[#00ea64] outline-none"
+              className="flex-1 min-w-0 bg-transparent text-ink/90 caret-accent outline-none"
             />
           ) : (
-            <span className="text-white/90">
+            <span className="text-ink/90">
               {typed}
               <span className="terminal-caret ml-px" />
             </span>
@@ -389,8 +401,8 @@ export default function HeroTerminal() {
       </div>
 
       {/* Tap-friendly shortcuts */}
-      <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-t border-white/[0.07] bg-white/[0.02]">
-        <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/30 mr-1">
+      <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-t border-ink/[0.07] bg-ink/[0.02]">
+        <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-ink/55 mr-1">
           try
         </span>
         {SUGGESTIONS.map((cmd) => (
@@ -402,7 +414,7 @@ export default function HeroTerminal() {
               e.stopPropagation();
               execute(cmd);
             }}
-            className="px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.03] font-mono text-[11px] text-white/60 transition-colors duration-200 hover:border-[#00ea64]/40 hover:text-[#00ea64] disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-md border border-ink/10 bg-ink/[0.03] font-mono text-[11px] text-ink/60 transition-colors duration-200 hover:border-accent/40 hover:text-accent disabled:opacity-40 cursor-pointer"
           >
             {cmd}
           </button>

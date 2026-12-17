@@ -94,13 +94,13 @@ export default function HeroSection() {
       className="relative flex flex-col justify-center min-h-[60vh] pt-20 pb-12"
     >
       {/* Eyebrow text */}
-      <div className="flex items-center gap-6 mb-12 text-[11px] font-medium tracking-[0.2em] uppercase text-white/50 font-mono">
+      <div className="flex items-center gap-6 mb-12 text-[11px] font-medium tracking-[0.2em] uppercase text-ink/60 font-mono">
         <span className="flex items-center gap-2">
-          <span className="h-1 w-1 rounded-full bg-white/30" />
+          <span className="h-1 w-1 rounded-full bg-ink/30" />
           B.Tech Undergrad
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-1 w-1 rounded-full bg-[#00ea64]" />
+          <span className="h-1 w-1 rounded-full bg-accent" />
           Delhi, India
         </span>
       </div>
@@ -108,7 +108,7 @@ export default function HeroSection() {
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-14 xl:gap-12 items-center">
         <div className="max-w-[800px]">
           {/* Main Headline */}
-          <h1 className="flex flex-wrap gap-x-4 gap-y-2 text-[3rem] md:text-[5rem] leading-[1.1] font-medium tracking-tight text-white/90">
+          <h1 className="flex flex-wrap gap-x-4 gap-y-2 text-[3rem] md:text-[5rem] leading-[1.1] font-medium tracking-tight text-ink/90">
             {words.map((word, i) => (
               <span
                 key={i}
@@ -119,7 +119,7 @@ export default function HeroSection() {
                 }}
               >
                 {word === "code" || word === "intelligence" ? (
-                  <span className="font-cursive italic font-light text-[#00ea64]/90 pr-1">
+                  <span className="font-cursive italic font-light text-accent/90 pr-1">
                     {word}
                   </span>
                 ) : (
@@ -130,7 +130,7 @@ export default function HeroSection() {
           </h1>
 
           {/* Subtitle */}
-          <p className="hero-subtitle mt-8 text-[15px] md:text-[18px] leading-relaxed text-white/70 max-w-[500px] font-light tracking-wide">
+          <p className="hero-subtitle mt-8 text-[15px] md:text-[18px] leading-relaxed text-ink/70 max-w-[500px] font-light tracking-wide">
             I build scalable full-stack applications and AI-powered interfaces
             that merge design precision with engineering depth.
           </p>
@@ -143,16 +143,16 @@ export default function HeroSection() {
                 className="
               group flex items-center justify-between gap-4
               h-12 px-5 rounded-full
-              bg-white/5 border border-white/10
+              bg-ink/5 border border-ink/10
               transition-all duration-300
-              hover:bg-white/10 hover:border-white/20
+              hover:bg-ink/10 hover:border-ink/20
               cursor-pointer
             "
               >
-                <span className="text-[13px] font-medium tracking-wide whitespace-nowrap text-white/60 group-hover:text-white/90 transition-colors duration-300">
+                <span className="text-[13px] font-medium tracking-wide whitespace-nowrap text-ink/60 group-hover:text-ink/90 transition-colors duration-300">
                   Let&apos;s work together
                 </span>
-                <span className="flex items-center justify-center h-7 w-7 rounded-full bg-white text-black transition-transform duration-300 group-hover:scale-110">
+                <span className="flex items-center justify-center h-7 w-7 rounded-full bg-ink text-canvas transition-transform duration-300 group-hover:scale-110">
                   <ArrowUpRight size={14} strokeWidth={2.5} />
                 </span>
               </a>
@@ -169,14 +169,14 @@ export default function HeroSection() {
                     className="
                   group flex items-center justify-center
                   h-12 w-12 rounded-full
-                  border border-white/5 bg-white/[0.02]
+                  border border-ink/5 bg-ink/[0.02]
                   transition-all duration-300
-                  hover:bg-white/10 hover:border-white/20 hover:scale-110
+                  hover:bg-ink/10 hover:border-ink/20 hover:scale-110
                 "
                   >
                     <Icon
                       size={18}
-                      className="text-white/60 transition-colors duration-300 group-hover:text-white/90"
+                      className="text-ink/60 transition-colors duration-300 group-hover:text-ink/90"
                     />
                   </a>
                 </Magnetic>

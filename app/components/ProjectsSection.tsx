@@ -124,10 +124,10 @@ export default function ProjectsSection() {
     >
       {/* ─── Section Header ─── */}
       <div className="mb-10 w-full">
-        <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
-          Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ea64] to-[#a3e635]">Work</span>
+        <h2 className="text-4xl md:text-6xl font-bold text-ink tracking-tight">
+          Featured <span className="text-accent">Work</span>
         </h2>
-        <div className="h-1 w-24 bg-white/20 mt-6 rounded-full"></div>
+        <div className="h-1 w-24 bg-ink/20 mt-6 rounded-full"></div>
       </div>
 
       {/* ─── Skill Tags ─── */}
@@ -144,14 +144,11 @@ export default function ProjectsSection() {
                 border transition-all duration-500 ease-out cursor-pointer
                 ${
                   isActive
-                    ? "bg-[#00ea64]/10 border-[#00ea64]/30 text-[#00ea64] shadow-[0_0_20px_rgba(0,234,100,0.1)] scale-105"
-                    : "bg-white/[0.03] border-white/[0.07] text-white/60 hover:bg-white/[0.06] hover:border-white/15 hover:text-white/80"
+                    ? "bg-accent/10 border-accent/30 text-accent scale-105"
+                    : "bg-ink/[0.03] border-ink/[0.07] text-ink/60 hover:bg-ink/[0.06] hover:border-ink/15 hover:text-ink/80"
                 }
               `}
             >
-              {isActive && (
-                <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00ea64]/20 via-[#00ea64]/5 to-transparent opacity-50 pointer-events-none" />
-              )}
               <span className="relative pointer-events-none">{label}</span>
             </button>
           );
@@ -161,18 +158,10 @@ export default function ProjectsSection() {
       {/* ─── The Showcase Container ─── */}
       {filteredProjects.length > 0 ? (
         <div 
-          className="relative w-full rounded-[2.5rem] overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.4)] border border-white/10"
-          style={{ 
-            backgroundColor: "rgba(255, 255, 255, 0.2)", 
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            transform: "translateZ(0)" // Chrome bug fix
-          }}
+          className="relative w-full rounded-[2.5rem] overflow-hidden border border-ink/10 bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.04),0_24px_48px_-24px_rgb(0_0_0/0.25)]"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* Top highlight line */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-50 z-20" />
 
           <div className="relative min-h-[70vh] flex flex-col lg:flex-row">
             <AnimatePresence mode="wait">
@@ -197,7 +186,7 @@ export default function ProjectsSection() {
                   onPointerMove={handleTilt}
                   onPointerLeave={resetTilt}
                   style={{ perspective: 1200 }}
-                  className="relative w-full lg:w-[55%] h-[40vh] lg:h-full bg-black/40 border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden flex items-center justify-center"
+                  className="relative w-full lg:w-[55%] h-[40vh] lg:h-full bg-ink/[0.04] border-b lg:border-b-0 lg:border-r border-ink/10 overflow-hidden flex items-center justify-center"
                 >
                   {/* Blurred background copy for dynamic sizing padding */}
                   {activeProject.image && !activeProject.video && (
@@ -243,18 +232,18 @@ export default function ProjectsSection() {
                     {activeProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold text-[#00ea64] tracking-wider uppercase border border-white/10"
+                        className="px-3 py-1.5 rounded-full bg-accent/10 text-[11px] font-semibold text-accent tracking-wider uppercase"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white tracking-tight mb-6 leading-tight">
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-medium text-ink tracking-tight mb-6 leading-tight">
                     {activeProject.title}
                   </h3>
                   
-                  <p className="text-[15px] md:text-[17px] text-white/70 leading-relaxed font-light mb-10">
+                  <p className="text-[15px] md:text-[17px] text-ink/70 leading-relaxed font-light mb-10">
                     {activeProject.description}
                   </p>
 
@@ -265,7 +254,7 @@ export default function ProjectsSection() {
                         href={activeProject.liveUrl} 
                         target="_blank" 
                         rel="noreferrer"
-                        className="group flex items-center gap-3 px-6 py-3.5 rounded-full bg-white text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] font-medium text-[14px]"
+                        className="group flex items-center gap-3 px-6 py-3.5 rounded-full bg-ink text-canvas transition-all duration-300 hover:scale-105 font-medium text-[14px]"
                       >
                         <Globe size={18} />
                         Visit Live Site
@@ -278,7 +267,7 @@ export default function ProjectsSection() {
                         href={activeProject.githubUrl} 
                         target="_blank" 
                         rel="noreferrer"
-                        className="group flex items-center gap-3 px-6 py-3.5 rounded-full bg-white/10 text-white border border-white/20 transition-all duration-300 hover:bg-white/20 hover:scale-105 font-medium text-[14px]"
+                        className="group flex items-center gap-3 px-6 py-3.5 rounded-full bg-ink/10 text-ink border border-ink/20 transition-all duration-300 hover:bg-ink/20 hover:scale-105 font-medium text-[14px]"
                       >
                         <GithubIcon size={18} />
                         Source Code
@@ -296,22 +285,22 @@ export default function ProjectsSection() {
               {/* Left/Right Buttons */}
               <button 
                 onClick={handlePrev}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-12 h-12 rounded-full bg-black/30 backdrop-blur-xl border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-12 h-12 rounded-full bg-surface/90 border border-ink/15 text-ink/80 hover:text-ink hover:border-ink/30 transition-all duration-300 hover:scale-110"
                 aria-label="Previous Project"
               >
                 <ChevronLeft size={24} />
               </button>
               <button 
                 onClick={handleNext}
-                className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-12 h-12 rounded-full bg-black/30 backdrop-blur-xl border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
+                className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-12 h-12 rounded-full bg-surface/90 border border-ink/15 text-ink/80 hover:text-ink hover:border-ink/30 transition-all duration-300 hover:scale-110"
                 aria-label="Next Project"
               >
                 <ChevronRight size={24} />
               </button>
 
               {/* Counter */}
-              <div className="absolute top-5 right-6 z-30 font-mono text-[11px] tracking-[0.18em] text-white/50 pointer-events-none">
-                <span className="text-[#00ea64]">{String(currentIndex + 1).padStart(2, "0")}</span>
+              <div className="absolute top-5 right-6 z-30 font-mono text-[11px] tracking-[0.18em] text-ink/60 pointer-events-none">
+                <span className="text-accent">{String(currentIndex + 1).padStart(2, "0")}</span>
                 {" / "}
                 {String(filteredProjects.length).padStart(2, "0")}
               </div>
@@ -324,7 +313,7 @@ export default function ProjectsSection() {
                     onClick={() => setCurrentIndex(idx)}
                     className={`
                       relative h-1.5 rounded-full overflow-hidden transition-all duration-500 cursor-pointer
-                      ${idx === currentIndex ? "w-10 bg-white/25" : "w-2 bg-white/30 hover:bg-white/50"}
+                      ${idx === currentIndex ? "w-10 bg-ink/25" : "w-2 bg-ink/30 hover:bg-ink/50"}
                     `}
                     aria-label={`Go to project ${idx + 1}`}
                     aria-current={idx === currentIndex ? "true" : undefined}
@@ -332,7 +321,7 @@ export default function ProjectsSection() {
                     {idx === currentIndex && (
                       <span
                         key={`${activeProject.id}-${isHovered}`}
-                        className={`absolute inset-0 rounded-full bg-[#00ea64] shadow-[0_0_10px_rgba(0,234,100,0.5)] ${
+                        className={`absolute inset-0 rounded-full bg-accent ${
                           isHovered ? "" : "dot-progress"
                         }`}
                       />
@@ -344,8 +333,8 @@ export default function ProjectsSection() {
           )}
         </div>
       ) : (
-        <div className="flex items-center justify-center w-full h-[40vh] rounded-[2.5rem] border border-dashed border-white/20 bg-white/[0.02] backdrop-blur-xl">
-          <p className="text-sm font-medium tracking-wider text-white/50 uppercase">No projects match this filter.</p>
+        <div className="flex items-center justify-center w-full h-[40vh] rounded-[2.5rem] border border-dashed border-ink/20 bg-ink/[0.02]">
+          <p className="text-sm font-medium tracking-wider text-ink/60 uppercase">No projects match this filter.</p>
         </div>
       )}
     </motion.section>

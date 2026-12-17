@@ -196,9 +196,22 @@ export default function InteractiveBackground() {
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const greenCanvas = createParticleCanvas("rgba(0, 234, 100, 0.63)"); // HackerRank Green
-    const limeCanvas = createParticleCanvas("rgba(163, 230, 53, 0.63)"); // Lime 400
-    const colorCanvases = [greenCanvas, limeCanvas];
+    // Particle colour comes from the theme (--particle / --particle-alpha in globals.css)
+    let tone = "0.5 0 0";
+    let toneAlpha = 0.3;
+    let isDark = true;
+    let colorCanvases: HTMLCanvasElement[] = [];
+    const readTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      tone = styles.getPropertyValue("--particle").trim() || tone;
+      toneAlpha = parseFloat(styles.getPropertyValue("--particle-alpha")) || toneAlpha;
+      isDark = document.documentElement.dataset.theme === "dark";
+      const dot = createParticleCanvas(`oklch(${tone} / ${Math.min(1, toneAlpha * 2.2)})`);
+      const faint = createParticleCanvas(`oklch(${tone} / ${Math.min(1, toneAlpha * 1.4)})`);
+      colorCanvases = [dot, faint];
+    };
+    const stroke = (alpha: number) => `oklch(${tone} / ${alpha * toneAlpha * 3})`;
+    readTheme();
 
     let animationFrameId = 0;
     let particlesArray: Particle[] = [];
@@ -245,7 +258,7 @@ export default function InteractiveBackground() {
         near.push(p);
 
         const alpha = (1 - Math.sqrt(distSq) / LINK_RADIUS) * 0.28;
-        ctx.strokeStyle = `rgba(0, 234, 100, ${alpha})`;
+        ctx.strokeStyle = stroke(alpha);
         ctx.beginPath();
         ctx.moveTo(mouse.x, mouse.y);
         ctx.lineTo(p.x, p.y);
@@ -261,7 +274,7 @@ export default function InteractiveBackground() {
           const distSq = dx * dx + dy * dy;
           if (distSq > neighborSq) continue;
           const alpha = (1 - distSq / neighborSq) * 0.22;
-          ctx.strokeStyle = `rgba(163, 230, 53, ${alpha})`;
+          ctx.strokeStyle = stroke(alpha);
           ctx.beginPath();
           ctx.moveTo(near[i].x, near[i].y);
           ctx.lineTo(near[j].x, near[j].y);
@@ -279,7 +292,7 @@ export default function InteractiveBackground() {
           continue;
         }
         const eased = 1 - Math.pow(1 - r.age, 3);
-        ctx.strokeStyle = `rgba(0, 234, 100, ${(1 - r.age) * 0.45})`;
+        ctx.strokeStyle = stroke((1 - r.age) * 0.45);
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(r.x, r.y, eased * BLAST_RADIUS, 0, Math.PI * 2);
@@ -289,7 +302,7 @@ export default function InteractiveBackground() {
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.globalCompositeOperation = "screen";
+      ctx.globalCompositeOperation = isDark ? "screen" : "source-over";
 
       grid.clear();
       for (let i = 0; i < particlesArray.length; i++) {
@@ -334,6 +347,12 @@ export default function InteractiveBackground() {
       pointerActive = false;
     };
 
+    const themeObserver = new MutationObserver(() => {
+      readTheme();
+      if (reduceMotion) drawFrame();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     window.addEventListener("resize", handleResize);
     handleResize();
 
@@ -350,17 +369,13 @@ export default function InteractiveBackground() {
       window.removeEventListener("pointerdown", handlePointerDown);
       document.documentElement.removeEventListener("pointerleave", handlePointerLeave);
       cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
       ripples = [];
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[-2] overflow-hidden bg-[#030303] pointer-events-none">
-      {/* ─── Static Ambient Glows ─── */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00ea64]/10 blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#a3e635]/10 blur-[150px]" />
-
-      {/* ─── Interactive Particle Canvas ─── */}
+    <div className="fixed inset-0 z-[-2] overflow-hidden bg-canvas pointer-events-none">
       <canvas
         ref={canvasRef}
         aria-hidden

@@ -10,6 +10,7 @@ import {
   FolderGit2,
   Hash,
   Search,
+  SunMoon,
   type LucideIcon,
 } from "lucide-react";
 import { profile, projects, sections } from "../data/content";
@@ -19,6 +20,7 @@ import {
   scrollToSection,
   showProject,
 } from "../lib/actions";
+import { toggleTheme } from "../lib/theme";
 
 interface Command {
   id: string;
@@ -37,6 +39,15 @@ const commands: Command[] = [
     icon: Hash,
     run: () => scrollToSection(s.id),
   })),
+  {
+    id: "toggle-theme",
+    group: "Preferences",
+    label: "Switch light / dark theme",
+    icon: SunMoon,
+    run: () => {
+      toggleTheme();
+    },
+  },
   {
     id: "copy-email",
     group: "Contact",
@@ -192,7 +203,7 @@ export default function CommandPalette() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[14vh] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[14vh] bg-canvas/70 backdrop-blur-[2px]"
             onMouseDown={(e) => {
               if (e.target === e.currentTarget) close();
             }}
@@ -206,10 +217,10 @@ export default function CommandPalette() {
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               onKeyDown={handleKeyDown}
-              className="w-full max-w-[560px] rounded-2xl border border-white/10 bg-[#0c0c0c]/95 shadow-[0_30px_100px_rgba(0,0,0,0.7)] overflow-hidden"
+              className="w-full max-w-[560px] rounded-2xl border border-ink/10 bg-surface shadow-[0_24px_64px_-12px_rgb(0_0_0/0.35)] overflow-hidden"
             >
-              <div className="flex items-center gap-3 px-4 h-14 border-b border-white/[0.07]">
-                <Search size={16} className="text-white/40 shrink-0" />
+              <div className="flex items-center gap-3 px-4 h-14 border-b border-ink/[0.07]">
+                <Search size={16} className="text-ink/55 shrink-0" />
                 <input
                   autoFocus
                   value={query}
@@ -219,16 +230,16 @@ export default function CommandPalette() {
                   }}
                   placeholder="Search sections, projects, actions…"
                   aria-label="Search commands"
-                  className="flex-1 min-w-0 bg-transparent text-[15px] text-white placeholder:text-white/35 outline-none"
+                  className="flex-1 min-w-0 bg-transparent text-[15px] text-ink placeholder:text-ink/50 outline-none"
                 />
-                <kbd className="px-1.5 py-0.5 rounded border border-white/10 text-[10px] font-mono text-white/40">
+                <kbd className="px-1.5 py-0.5 rounded border border-ink/10 text-[10px] font-mono text-ink/55">
                   esc
                 </kbd>
               </div>
 
               <div ref={listRef} className="max-h-[46vh] overflow-y-auto p-2">
                 {results.length === 0 && (
-                  <p className="px-3 py-8 text-center text-sm text-white/40">
+                  <p className="px-3 py-8 text-center text-sm text-ink/55">
                     Nothing matches “{query}”.
                   </p>
                 )}
@@ -240,7 +251,7 @@ export default function CommandPalette() {
                   return (
                     <div key={command.id}>
                       {showGroup && (
-                        <p className="px-3 pt-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/30">
+                        <p className="px-3 pt-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/55">
                           {command.group}
                         </p>
                       )}
@@ -251,26 +262,26 @@ export default function CommandPalette() {
                         onClick={() => execute(command)}
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left cursor-pointer transition-colors duration-100 ${
                           isActive
-                            ? "bg-[#00ea64]/10 text-white"
-                            : "text-white/65"
+                            ? "bg-accent/10 text-ink"
+                            : "text-ink/65"
                         }`}
                       >
                         <Icon
                           size={15}
-                          className={`shrink-0 ${isActive ? "text-[#00ea64]" : "text-white/35"}`}
+                          className={`shrink-0 ${isActive ? "text-accent" : "text-ink/55"}`}
                         />
                         <span className="text-[14px] truncate">
                           {command.label}
                         </span>
                         {command.hint && (
-                          <span className="hidden sm:block ml-auto pl-4 text-[11px] font-mono text-white/30 truncate max-w-[45%]">
+                          <span className="hidden sm:block ml-auto pl-4 text-[11px] font-mono text-ink/55 truncate max-w-[45%]">
                             {command.hint}
                           </span>
                         )}
                         {isActive && (
                           <CornerDownLeft
                             size={13}
-                            className={`shrink-0 text-[#00ea64]/70 ${command.hint ? "" : "ml-auto"}`}
+                            className={`shrink-0 text-accent/70 ${command.hint ? "" : "ml-auto"}`}
                           />
                         )}
                       </button>
@@ -279,7 +290,7 @@ export default function CommandPalette() {
                 })}
               </div>
 
-              <div className="flex items-center gap-4 px-4 h-10 border-t border-white/[0.07] text-[11px] text-white/35">
+              <div className="flex items-center gap-4 px-4 h-10 border-t border-ink/[0.07] text-[11px] text-ink/55">
                 <span>
                   <kbd className="font-mono">↑↓</kbd> navigate
                 </span>
@@ -303,7 +314,7 @@ export default function CommandPalette() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-full border border-[#00ea64]/30 bg-[#0c0c0c]/95 text-[13px] text-white/90 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-full border border-accent/30 bg-surface text-[13px] text-ink/90 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.3)]"
           >
             {toast}
           </motion.div>
