@@ -41,10 +41,10 @@ export default function Home() {
         </div>
 
         {/* Footer */}
-        <footer className="w-full max-w-[1400px] mx-auto py-8 mt-12 border-t border-white/[0.04]">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/20 tracking-wide uppercase font-medium">
+        <footer className="w-full max-w-[1400px] mx-auto py-8 mt-12 border-t border-ink/[0.04]">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-[11px] text-ink/55 tracking-wide uppercase font-medium">
             <span>© 2026 Harsh Raj</span>
-            <span className="font-mono">Built with Next.js & Tailwind v4</span>
+            <a href="#hero" className="hover:text-ink transition-colors">Back to top ↑</a>
           </div>
         </footer>
       </div>

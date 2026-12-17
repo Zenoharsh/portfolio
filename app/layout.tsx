@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 import InteractiveBackground from "./components/InteractiveBackground";
+import { themeInitScript } from "./lib/theme";
 
 export const metadata: Metadata = {
   title: "Harsh Raj — Full-Stack & AI Developer",
@@ -24,8 +25,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Apply the saved or system theme before first paint (no flash) */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col relative bg-transparent">
         <InteractiveBackground />
 

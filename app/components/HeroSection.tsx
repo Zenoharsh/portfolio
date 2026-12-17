@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import HeroTerminal from "./HeroTerminal";
 import Magnetic from "./Magnetic";
+import ProjectRibbon from "./ProjectRibbon";
 
 /* ─── Inline brand SVG icons ─── */
 function GithubIcon({
@@ -78,87 +79,78 @@ const socials = [
 ];
 
 export default function HeroSection() {
-  const words = [
-    "Blending",
-    "code",
-    "and",
-    "intelligence",
-    "for",
-    "digital",
-    "experiences.",
+  const words = ["Blending", "code", "and", "intelligence."];
+
+  const facts = [
+    { value: "Top 10", label: "Adobe Add-on Hackathon" },
+    { value: "Finalist", label: "ET Hackathon" },
+    { value: "NSUT + IITM", label: "Dual degree" },
+    { value: "Co-founder", label: "HASI Patna" },
   ];
 
   return (
+    <>
     <section
       id="hero"
-      className="relative flex flex-col justify-center min-h-[60vh] pt-20 pb-12"
+      className="relative flex flex-col items-center pt-16 md:pt-20 pb-8"
     >
       {/* Eyebrow text */}
-      <div className="flex items-center gap-6 mb-12 text-[11px] font-medium tracking-[0.2em] uppercase text-white/50 font-mono">
+      <div className="flex items-center gap-6 mb-8 text-[11px] font-medium tracking-[0.2em] uppercase text-ink/60">
         <span className="flex items-center gap-2">
-          <span className="h-1 w-1 rounded-full bg-white/30" />
+          <span className="h-1 w-1 rounded-full bg-ink/30" />
           B.Tech Undergrad
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-1 w-1 rounded-full bg-[#00ea64]" />
+          <span className="h-1 w-1 rounded-full bg-accent" />
           Delhi, India
         </span>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-14 xl:gap-12 items-center">
-        <div className="max-w-[800px]">
-          {/* Main Headline */}
-          <h1 className="flex flex-wrap gap-x-4 gap-y-2 text-[3rem] md:text-[5rem] leading-[1.1] font-medium tracking-tight text-white/90">
-            {words.map((word, i) => (
-              <span
-                key={i}
-                className="inline-block hero-word opacity-0 font-sans"
-                style={{
-                  animationDelay: `${i * 100}ms`,
-                  animationFillMode: "both",
-                }}
-              >
-                {word === "code" || word === "intelligence" ? (
-                  <span className="font-cursive italic font-light text-[#00ea64]/90 pr-1">
-                    {word}
-                  </span>
-                ) : (
-                  word
-                )}
-              </span>
-            ))}
-          </h1>
+      {/* Main Headline */}
+      <h1 className="flex flex-wrap justify-center gap-x-[0.26em] text-center text-[2.9rem] sm:text-[4.5rem] lg:text-[5.5rem] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
+        {words.map((word, i) => (
+          <span
+            key={i}
+            className="inline-block hero-word opacity-0"
+            style={{
+              animationDelay: `${i * 100}ms`,
+              animationFillMode: "both",
+            }}
+          >
+            {word}
+          </span>
+        ))}
+      </h1>
 
-          {/* Subtitle */}
-          <p className="hero-subtitle mt-8 text-[15px] md:text-[18px] leading-relaxed text-white/70 max-w-[500px] font-light tracking-wide">
+      {/* Curved project ribbon (breaks out of the page padding) */}
+      <div className="hero-subtitle relative mt-6 md:mt-4 self-stretch -mx-6 lg:-mx-12 xl:-mx-20">
+        <ProjectRibbon />
+      </div>
+
+      {/* Bottom row: intro + actions | facts */}
+      <div className="hero-subtitle mt-10 md:mt-14 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-end">
+        <div className="max-w-[520px]">
+          <p className="text-[15px] md:text-[17px] leading-relaxed text-ink/70">
             I build scalable full-stack applications and AI-powered interfaces
             that merge design precision with engineering depth.
           </p>
 
-          {/* Action Row */}
-          <div className="hero-subtitle flex flex-wrap items-center gap-x-6 gap-y-4 mt-12">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-4 mt-7">
             <Magnetic strength={0.25}>
               <a
                 href="mailto:harsh.dev4u@gmail.com"
-                className="
-              group flex items-center justify-between gap-4
-              h-12 px-5 rounded-full
-              bg-white/5 border border-white/10
-              transition-all duration-300
-              hover:bg-white/10 hover:border-white/20
-              cursor-pointer
-            "
+                className="group flex items-center justify-between gap-4 h-12 pl-5 pr-2 rounded-full bg-ink text-canvas transition-colors duration-300 hover:bg-ink/85 cursor-pointer"
               >
-                <span className="text-[13px] font-medium tracking-wide whitespace-nowrap text-white/60 group-hover:text-white/90 transition-colors duration-300">
+                <span className="text-[14px] font-medium whitespace-nowrap">
                   Let&apos;s work together
                 </span>
-                <span className="flex items-center justify-center h-7 w-7 rounded-full bg-white text-black transition-transform duration-300 group-hover:scale-110">
+                <span className="flex items-center justify-center h-8 w-8 rounded-full bg-canvas text-ink transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight size={14} strokeWidth={2.5} />
                 </span>
               </a>
             </Magnetic>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {socials.map(({ icon: Icon, href, label }) => (
                 <Magnetic key={label}>
                   <a
@@ -166,17 +158,11 @@ export default function HeroSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="
-                  group flex items-center justify-center
-                  h-12 w-12 rounded-full
-                  border border-white/5 bg-white/[0.02]
-                  transition-all duration-300
-                  hover:bg-white/10 hover:border-white/20 hover:scale-110
-                "
+                    className="group flex items-center justify-center h-12 w-12 rounded-full border border-ink/10 transition-all duration-300 hover:bg-ink/5 hover:border-ink/25"
                   >
                     <Icon
                       size={18}
-                      className="text-white/60 transition-colors duration-300 group-hover:text-white/90"
+                      className="text-ink/60 transition-colors duration-300 group-hover:text-ink/90"
                     />
                   </a>
                 </Magnetic>
@@ -185,11 +171,35 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Live terminal */}
-        <div className="w-full max-w-[560px] xl:max-w-none">
-          <HeroTerminal />
-        </div>
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6">
+          {facts.map((f) => (
+            <div key={f.label} className="flex flex-col gap-1">
+              <dt className="order-2 text-[12px] text-ink/60">{f.label}</dt>
+              <dd className="order-1 text-xl md:text-2xl font-medium tracking-[-0.02em] text-ink whitespace-nowrap">
+                {f.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
+
+    {/* Terminal, one scroll below the hero */}
+    <section
+      aria-label="Interactive terminal"
+      className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,620px)] gap-10 lg:gap-16 items-center py-16 md:py-24"
+    >
+      <div className="max-w-[440px]">
+        <h2 className="text-2xl md:text-4xl font-semibold tracking-[-0.03em] text-ink">
+          Prefer a keyboard?
+        </h2>
+        <p className="mt-4 text-[15px] md:text-[16px] leading-relaxed text-ink/70">
+          The terminal is live. Type <code className="font-mono text-[0.9em] text-accent">help</code> to
+          see what it can do, from listing projects to switching the theme.
+        </p>
+      </div>
+      <HeroTerminal />
+    </section>
+    </>
   );
 }

@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { useState, useEffect, useSyncExternalStore } from "react";
 import { Home, User, Briefcase, FileText, Mail, Award, Search } from "lucide-react";
 import { openPalette, scrollToSection } from "../lib/actions";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { name: "Home", id: "hero", icon: Home },
@@ -59,7 +60,7 @@ export default function Navbar() {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="fixed top-0 inset-x-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#00ea64] to-[#a3e635]"
+        className="fixed top-0 inset-x-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-accent to-accent"
       />
 
       <motion.nav
@@ -73,7 +74,7 @@ export default function Navbar() {
         <div
           className={`flex items-center gap-0 sm:gap-1 px-1.5 sm:px-3 py-1.5 sm:py-2 rounded-full border transition-all duration-300 ${
             scrolled
-              ? "real-glass border-white/10 shadow-[0_8px_40px_rgba(0,0,0,0.4)]"
+              ? "real-glass border-ink/10 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.25)]"
               : "bg-transparent border-transparent"
           }`}
         >
@@ -89,21 +90,21 @@ export default function Navbar() {
                   scrollToSection(item.id);
                   history.replaceState(null, "", `#${item.id}`);
                 }}
-                className={`relative flex items-center gap-2 px-2 sm:px-4 py-2 rounded-full text-[11.5px] sm:text-sm font-medium sm:tracking-wide whitespace-nowrap transition-colors duration-300 ${
-                  isActive ? "text-white" : "text-white/55 hover:text-white"
+                className={`relative flex items-center gap-2 px-[7px] sm:px-4 py-2 rounded-full text-[11.5px] sm:text-sm font-medium sm:tracking-wide whitespace-nowrap transition-colors duration-300 ${
+                  isActive ? "text-ink" : "text-ink/55 hover:text-ink"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#00ea64]/10 border border-[#00ea64]/25"
+                    className="absolute inset-0 rounded-full bg-accent/10 border border-accent/25"
                   />
                 )}
                 <item.icon
                   size={14}
                   className={`relative hidden md:block transition-colors duration-300 ${
-                    isActive ? "text-[#00ea64]" : "opacity-70"
+                    isActive ? "text-accent" : "opacity-70"
                   }`}
                 />
                 <span className="relative">{item.name}</span>
@@ -116,13 +117,16 @@ export default function Navbar() {
             type="button"
             onClick={openPalette}
             aria-label="Open command palette"
-            className="hidden lg:flex items-center gap-2 ml-2 px-3 h-8 rounded-full border border-white/10 bg-white/[0.03] text-white/50 transition-colors duration-300 hover:text-white hover:border-white/25 cursor-pointer"
+            className="hidden lg:flex items-center gap-2 ml-2 px-3 h-8 rounded-full border border-ink/10 bg-ink/[0.03] text-ink/60 transition-colors duration-300 hover:text-ink hover:border-ink/25 cursor-pointer"
           >
             <Search size={13} className="shrink-0" />
             <span className="text-[11px] font-medium tracking-wide whitespace-nowrap leading-none">
               {isApple ? "⌘ K" : "Ctrl K"}
             </span>
           </button>
+
+          <span aria-hidden className="hidden sm:block mx-1 h-4 w-px bg-ink/10" />
+          <ThemeToggle />
         </div>
       </motion.nav>
     </>
