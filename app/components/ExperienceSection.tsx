@@ -16,10 +16,9 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className="py-24 relative z-10 max-w-4xl mx-auto px-6">
       <div className="mb-16">
-        <h2 className="text-3xl md:text-5xl font-bold text-ink tracking-tight">
-          Experience <span className="text-ink/55">& Leadership</span>
+        <h2 className="text-3xl md:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Experience & Leadership
         </h2>
-        <div className="h-1 w-20 bg-ink/20 mt-4 rounded-full"></div>
       </div>
 
       <div ref={timelineRef} className="relative border-l border-ink/10 ml-3 md:ml-6 space-y-12">

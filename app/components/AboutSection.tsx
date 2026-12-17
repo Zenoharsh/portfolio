@@ -8,10 +8,9 @@ export default function AboutSection() {
   return (
     <section id="about" className="py-24 relative z-10 max-w-6xl mx-auto px-6">
       <div className="mb-16">
-        <h2 className="text-3xl md:text-5xl font-bold text-ink tracking-tight">
-          About <span className="text-ink/55">Me</span>
+        <h2 className="text-3xl md:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          About Me
         </h2>
-        <div className="h-1 w-20 bg-ink/20 mt-4 rounded-full"></div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
@@ -34,14 +33,14 @@ export default function AboutSection() {
           </p>
           
           <div className="pt-4 grid grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-ink/[0.02] border border-ink/5 flex flex-col gap-1">
+            <div className="p-4 rounded-2xl border border-ink/10 flex flex-col gap-1">
               <span className="text-ink/60 text-xs uppercase tracking-wider font-semibold">Location</span>
               <span className="text-ink">India</span>
             </div>
-            <div className="p-4 rounded-2xl bg-ink/[0.02] border border-ink/5 flex flex-col gap-1">
+            <a href="mailto:harsh.dev4u@gmail.com" className="p-4 rounded-2xl border border-ink/10 flex flex-col gap-1 min-w-0 transition-colors hover:border-accent/50">
               <span className="text-ink/60 text-xs uppercase tracking-wider font-semibold">Email</span>
-              <span className="text-ink">harsh.dev4u@gmail.com</span>
-            </div>
+              <span className="text-ink truncate">harsh.dev4u@gmail.com</span>
+            </a>
           </div>
         </motion.div>
 

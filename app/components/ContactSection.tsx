@@ -39,10 +39,9 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-24 relative z-10 max-w-4xl mx-auto px-6">
       <div className="mb-16 text-center">
-        <h2 className="text-3xl md:text-5xl font-bold text-ink tracking-tight">
-          Get in <span className="text-accent">Touch</span>
+        <h2 className="text-3xl md:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Get in Touch
         </h2>
-        <div className="h-1 w-20 bg-ink/20 mt-6 mx-auto rounded-full"></div>
         <p className="text-ink/75 mt-6 max-w-lg mx-auto">
           Currently open to new opportunities for Summer 2027 or freelance collaborations. Let's build something extraordinary together.
         </p>

@@ -78,15 +78,7 @@ const socials = [
 ];
 
 export default function HeroSection() {
-  const words = [
-    "Blending",
-    "code",
-    "and",
-    "intelligence",
-    "for",
-    "digital",
-    "experiences.",
-  ];
+  const words = ["Blending", "code", "and", "intelligence."];
 
   return (
     <section
@@ -94,7 +86,7 @@ export default function HeroSection() {
       className="relative flex flex-col justify-center min-h-[60vh] pt-20 pb-12"
     >
       {/* Eyebrow text */}
-      <div className="flex items-center gap-6 mb-12 text-[11px] font-medium tracking-[0.2em] uppercase text-ink/60 font-mono">
+      <div className="flex items-center gap-6 mb-12 text-[11px] font-medium tracking-[0.2em] uppercase text-ink/60">
         <span className="flex items-center gap-2">
           <span className="h-1 w-1 rounded-full bg-ink/30" />
           B.Tech Undergrad
@@ -108,29 +100,23 @@ export default function HeroSection() {
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-14 xl:gap-12 items-center">
         <div className="max-w-[800px]">
           {/* Main Headline */}
-          <h1 className="flex flex-wrap gap-x-4 gap-y-2 text-[3rem] md:text-[5rem] leading-[1.1] font-medium tracking-tight text-ink/90">
+          <h1 className="flex flex-wrap gap-x-[0.28em] text-[2.9rem] sm:text-[4.5rem] md:text-[5.75rem] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
             {words.map((word, i) => (
               <span
                 key={i}
-                className="inline-block hero-word opacity-0 font-sans"
+                className="inline-block hero-word opacity-0"
                 style={{
                   animationDelay: `${i * 100}ms`,
                   animationFillMode: "both",
                 }}
               >
-                {word === "code" || word === "intelligence" ? (
-                  <span className="font-cursive italic font-light text-accent/90 pr-1">
-                    {word}
-                  </span>
-                ) : (
-                  word
-                )}
+                {word}
               </span>
             ))}
           </h1>
 
           {/* Subtitle */}
-          <p className="hero-subtitle mt-8 text-[15px] md:text-[18px] leading-relaxed text-ink/70 max-w-[500px] font-light tracking-wide">
+          <p className="hero-subtitle mt-8 text-[15px] md:text-[18px] leading-relaxed text-ink/70 max-w-[500px]">
             I build scalable full-stack applications and AI-powered interfaces
             that merge design precision with engineering depth.
           </p>
@@ -142,17 +128,17 @@ export default function HeroSection() {
                 href="mailto:harsh.dev4u@gmail.com"
                 className="
               group flex items-center justify-between gap-4
-              h-12 px-5 rounded-full
-              bg-ink/5 border border-ink/10
-              transition-all duration-300
-              hover:bg-ink/10 hover:border-ink/20
+              h-12 pl-5 rounded-full
+              pr-2 bg-ink text-canvas
+              transition-colors duration-300
+              hover:bg-ink/85
               cursor-pointer
             "
               >
-                <span className="text-[13px] font-medium tracking-wide whitespace-nowrap text-ink/60 group-hover:text-ink/90 transition-colors duration-300">
+                <span className="text-[14px] font-medium whitespace-nowrap">
                   Let&apos;s work together
                 </span>
-                <span className="flex items-center justify-center h-7 w-7 rounded-full bg-ink text-canvas transition-transform duration-300 group-hover:scale-110">
+                <span className="flex items-center justify-center h-8 w-8 rounded-full bg-canvas text-ink transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight size={14} strokeWidth={2.5} />
                 </span>
               </a>
@@ -169,9 +155,9 @@ export default function HeroSection() {
                     className="
                   group flex items-center justify-center
                   h-12 w-12 rounded-full
-                  border border-ink/5 bg-ink/[0.02]
+                  border border-ink/10
                   transition-all duration-300
-                  hover:bg-ink/10 hover:border-ink/20 hover:scale-110
+                  hover:bg-ink/5 hover:border-ink/25
                 "
                   >
                     <Icon

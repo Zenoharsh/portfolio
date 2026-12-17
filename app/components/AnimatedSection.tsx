@@ -25,10 +25,10 @@ export default function AnimatedSection({
     <motion.section
       id={id}
       onPointerMove={handlePointerMove}
-      initial={{ opacity: 0, y: 40, filter: "blur(12px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
       className={`spotlight relative w-full rounded-[2.5rem] real-glass border border-ink/10 p-8 md:p-12 lg:p-16 mb-16 overflow-hidden ${className}`}
     >
       <div className="relative z-10">{children}</div>

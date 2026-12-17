@@ -124,10 +124,9 @@ export default function ProjectsSection() {
     >
       {/* ─── Section Header ─── */}
       <div className="mb-10 w-full">
-        <h2 className="text-4xl md:text-6xl font-bold text-ink tracking-tight">
-          Featured <span className="text-accent">Work</span>
+        <h2 className="text-3xl md:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Featured Work
         </h2>
-        <div className="h-1 w-24 bg-ink/20 mt-6 rounded-full"></div>
       </div>
 
       {/* ─── Skill Tags ─── */}
@@ -299,8 +298,8 @@ export default function ProjectsSection() {
               </button>
 
               {/* Counter */}
-              <div className="absolute top-5 right-6 z-30 font-mono text-[11px] tracking-[0.18em] text-ink/60 pointer-events-none">
-                <span className="text-accent">{String(currentIndex + 1).padStart(2, "0")}</span>
+              <div className="absolute top-5 right-6 z-30 text-[12px] tabular-nums tracking-[0.12em] text-ink/60 pointer-events-none">
+                {String(currentIndex + 1).padStart(2, "0")}
                 {" / "}
                 {String(filteredProjects.length).padStart(2, "0")}
               </div>
