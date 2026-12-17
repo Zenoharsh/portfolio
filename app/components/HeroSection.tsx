@@ -82,7 +82,7 @@ export default function HeroSection() {
   const words = ["Blending", "code", "and", "intelligence."];
 
   const facts = [
-    { value: "Top 10", label: "Adobe India Hackathon" },
+    { value: "Top 10", label: "Adobe Add-on Hackathon" },
     { value: "Finalist", label: "ET Hackathon" },
     { value: "NSUT + IITM", label: "Dual degree" },
     { value: "Co-founder", label: "HASI Patna" },
