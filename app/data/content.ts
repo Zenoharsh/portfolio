@@ -150,12 +150,13 @@ export const projects: Project[] = [
   },
   {
     id: "moe-research",
-    title: "Mixture of Experts (MoE) Paper",
-    description: "Currently researching and authoring a paper on advanced Mixture of Experts architectures for highly scalable LLM routing and efficiency.",
-    image: "/premium_abstract_2_1788374786176.jpg",
-    tags: ["Research", "MoE", "LLM Architecture"],
+    title: "Train as Experts, Deploy as Dense — MoE-LoRA Paper (IITCEE 2027)",
+    description: "Co-authored IEEE paper (IITCEE 2027, camera-ready). A 4-bit Qwen2-VL-2B is adapted to document VQA, chart QA and spatial reasoning with a sequence-level mixture of LoRA experts, trained on one T4 with distillation. Experts fold into plain per-task checkpoints that run on a 4 GB GTX 1650 (2.0 GB peak); on an HQQ 4-bit base it scores 2.8 points above the full-precision model while peak memory drops from 4.2 GB to 1.9 GB.",
+    image: "/moe-lora.webp",
+    tags: ["Research", "MoE-LoRA", "VLM", "Quantization", "Edge AI"],
     filterIds: ["research", "aiml"],
-    href: "#", // In progress, keeping it local
+    href: "https://github.com/Zenoharsh/BTP/blob/main/paper/paper_camera_ready.pdf",
+    githubUrl: "https://github.com/Zenoharsh/BTP",
   }
 ];
 
