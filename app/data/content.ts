@@ -24,9 +24,29 @@ export const skills = [
 export const projects: Project[] = [
   // ─── PROJECTS WITH SCREENSHOTS (PRIORITIZED) ───
   {
+    id: "edge-vlm-paper",
+    title: "Edge VLM: 4-bit Mixture-of-LoRA Experts (IEEE IITCEE 2027)",
+    description: "First-author paper, accepted at IEEE IITCEE 2027. Distilled Qwen2-VL-2B into sequence-routed Mixture-of-LoRA experts on a 4-bit base: it scored 79.6 vs 76.8 for the full-precision model on chart and document reasoning (p = 0.01, 3 seeds) and cut peak GPU memory 55% (4.2 to 1.9 GB), so it runs on a 4 GB GTX 1650 where the original does not fit. Compared NF4, HQQ and MoPEQ quantisation with paired-bootstrap significance tests.",
+    image: "/premium_abstract_2_1788374786176.jpg",
+    tags: ["PyTorch", "LoRA", "Quantisation", "Distillation"],
+    filterIds: ["research", "aiml"],
+    href: "https://github.com/Zenoharsh/BTP",
+    githubUrl: "https://github.com/Zenoharsh/BTP",
+  },
+  {
+    id: "vehicle-app",
+    title: "Fleet Management App for an Indian Army Battalion",
+    description: "Freelance build for the 15th Battalion, Brigade of the Guards. Digitised records for a 500+ vehicle fleet into one offline-first Electron, Node.js and SQLite app covering 9 record types, from daily parade to maintenance and CEME logs. Shipped upgrades through v2.1.0 with zero data loss using a self-migrating schema with user-added columns, plus off-grid backup and restore.",
+    image: "/vehicle.png",
+    tags: ["Electron", "Node.js", "SQLite"],
+    filterIds: ["fullstack", "freelance"],
+    href: "https://github.com/Zenoharsh/vehicle-app",
+    githubUrl: "https://github.com/Zenoharsh/vehicle-app",
+  },
+  {
     id: "dtf-rag",
     title: "Automated AI RAG Agent",
-    description: "Deployed an automated AI RAG agent on an Ubuntu VPS using FastAPI and Ollama. Engineered optimized data-fetching algorithms to reduce latency and improve website performance scores by 11%.",
+    description: "Deployed an automated AI RAG agent on an Ubuntu VPS using FastAPI and Ollama. Shipped it to production for labour researchers in 3 weeks, serving Gemma2-2B behind Uvicorn, PM2 and an Nginx reverse proxy, and raised the website's performance score from 74 to 85.",
     image: "/dtf.png",
     tags: ["FastAPI", "Ollama", "PHP", "Ubuntu"],
     filterIds: ["aiml", "fullstack"],
@@ -79,22 +99,12 @@ export const projects: Project[] = [
   {
     id: "drishti",
     title: "Drishti (ET Hackathon Finalist)",
-    description: "Developed a geo-spatial global energy supply chain tracker utilizing geospatial data pipelines and a multi-variable constraint optimization algorithm.",
+    description: "Economic Times AI Hackathon finalist. A supply-chain digital twin that scores disruption risk on 3 oil chokepoints for 3 Indian refineries and ranks 4 replacement crude sources, built with Gemini, FastAPI, Supabase (pgvector) and Next.js with MapLibre.",
     image: "/drishti.png",
-    tags: ["Geo-spatial", "Optimization", "AI"],
+    tags: ["Gemini", "FastAPI", "pgvector", "Next.js"],
     filterIds: ["aiml", "hackathon"],
     href: "https://github.com/Zenoharsh/drishti",
     githubUrl: "https://github.com/Zenoharsh/drishti",
-  },
-  {
-    id: "vehicle-app",
-    title: "Vehicle Maintenance App",
-    description: "Developed an offline-first Electron desktop application for the 15th Battalion, acting as a centralized hub for managing vehicle fleet operations and driver training.",
-    image: "/vehicle.png",
-    tags: ["Electron", "SQLite3", "TailwindCSS"],
-    filterIds: ["fullstack", "freelance"],
-    href: "https://github.com/Zenoharsh/vehicle-app",
-    githubUrl: "https://github.com/Zenoharsh/vehicle-app",
   },
   {
     id: "adobe-addon",
@@ -121,7 +131,7 @@ export const projects: Project[] = [
   {
     id: "openenv",
     title: "OpenEnv SOC Analyst Simulator",
-    description: "Engineered an autonomous SIEM environment simulator to evaluate LLM-driven incident response agents under strict production constraints using OpenEnv and FastAPI.",
+    description: "An OpenEnv SIEM environment that grades LLM incident-response agents on 3 tasks (threat triage, a false-positive trap and a multi-step kill chain), with a score that decays from 0.99 to 0.10 over 2 to 10 steps. Deployed with FastAPI and Docker on Hugging Face.",
     image: "/premium_abstract_1_1788374772599.jpg",
     tags: ["Python", "FastAPI", "Docker"],
     filterIds: ["aiml"],
@@ -131,31 +141,32 @@ export const projects: Project[] = [
   {
     id: "fairlens",
     title: "Fairlens",
-    description: "An open-source bias detection and fairness evaluation framework for machine learning models, ensuring equitable AI deployment.",
+    description: "Hackathon project co-built with Ujjwal: an open-source bias detection and fairness evaluation framework for machine learning models.",
     image: "/premium_abstract_1_1788374772599.jpg",
     tags: ["AI / ML", "Python", "Data Science"],
-    filterIds: ["aiml"],
+    filterIds: ["aiml", "hackathon"],
     href: "https://github.com/Zenoharsh/fairlens",
     githubUrl: "https://github.com/Zenoharsh/fairlens",
   },
   {
     id: "testcraft",
     title: "TestCraft API Agent",
-    description: "Contributed to an open-source API automation agent, extending test coverage capabilities and enhancing the core execution engine.",
+    description: "Merged PR #180 to an LLM agent that writes API tests (77 stars): a FolderStructureGenerator that gives the model a token-efficient file tree of the codebase, with include/exclude rules and depth limits, shipped with unit tests.",
     image: "/premium_abstract_3_1788374801672.jpg",
     tags: ["Open Source", "API Testing", "Automation"],
     filterIds: ["opensource"],
-    href: "https://github.com/TestCraft-App/api-automation-agent",
+    href: "https://github.com/TestCraft-App/api-automation-agent/pull/180",
     githubUrl: "https://github.com/TestCraft-App/api-automation-agent",
   },
   {
-    id: "moe-research",
-    title: "Mixture of Experts (MoE) Paper",
-    description: "Currently researching and authoring a paper on advanced Mixture of Experts architectures for highly scalable LLM routing and efficiency.",
-    image: "/premium_abstract_2_1788374786176.jpg",
-    tags: ["Research", "MoE", "LLM Architecture"],
-    filterIds: ["research", "aiml"],
-    href: "#", // In progress, keeping it local
+    id: "markey",
+    title: "Markey: AI Market-Research Agent",
+    description: "Writes market-research reports with either a local Ollama model or the Claude API behind one structured-output interface, so the two are interchangeable. FastAPI, ChromaDB and React, guarded by pytest and GitHub Actions CI on every PR.",
+    image: "/premium_abstract_3_1788374801672.jpg",
+    tags: ["FastAPI", "ChromaDB", "LLM", "React"],
+    filterIds: ["aiml", "fullstack"],
+    href: "https://github.com/Zenoharsh/Markey",
+    githubUrl: "https://github.com/Zenoharsh/Markey",
   }
 ];
 
@@ -220,35 +231,51 @@ export const techStack: Record<string, { name: string; color: string }[]> = {
 
 export const experiences = [
   {
-    role: "Software Engineering & Gen-AI Intern",
+    role: "First Author, Research Paper",
+    company: "IEEE IITCEE 2027",
+    location: "Bengaluru, India",
+    date: "Accepted Dec 2026",
+    description:
+      "4-bit Mixture-of-LoRA experts for vision-language models on edge GPUs, with Saurav Kumar, Rumeshi Mittal and Prof. Vicky Suri (NSUT). Beat the full-precision Qwen2-VL-2B on chart and document reasoning while using 55% less GPU memory. Presenting 21-22 Jan 2027.",
+  },
+  {
+    role: "Freelance Software Developer",
+    company: "15th Battalion, Brigade of the Guards (Indian Army)",
+    location: "Delhi, India",
+    date: "Jan 2026 - Aug 2026",
+    description:
+      "Built and maintained an offline-first fleet app for 500+ vehicles across 9 record types, shipping upgrades through v2.1.0 with zero data loss. Runs fully offline or over a secure LAN.",
+  },
+  {
+    role: "Finalist",
+    company: "Economic Times AI Hackathon",
+    location: "Remote",
+    date: "Jul 2026",
+    description:
+      "Built Drishti, a supply-chain digital twin that scores disruption risk on oil chokepoints for Indian refineries and ranks replacement crude sources.",
+  },
+  {
+    role: "Top 10 Finalist",
+    company: "Adobe Express Add-on Hackathon",
+    location: "Remote",
+    date: "Feb 2026",
+    description:
+      "Built a RAG-based add-on for Adobe Express that brings generative AI into design and content workflows.",
+  },
+  {
+    role: "Web Development & Gen-AI Intern",
     company: "Dattopant Thengadi Foundation",
     location: "Delhi, India",
-    date: "Summer 2024",
+    date: "May 2024 - Jul 2025",
     description:
-      "Deployed an automated AI RAG agent on an Ubuntu VPS utilizing FastAPI and Ollama. Led the optimization of backend architecture, reducing latency and boosting website performance by 11%.",
+      "Launched a production RAG chatbot for labour researchers in 3 weeks, from zero production-LLM experience, on an Ubuntu VPS with FastAPI, Ollama and Nginx. Raised the website's performance score from 74 to 85.",
   },
   {
     role: "Co-Founder",
     company: "HASI Patna",
     location: "Patna, India",
-    date: "2023 - Present",
+    date: "2020 - Present",
     description:
-      "Spearheaded technical development and product vision for this social initiative, building full-stack infrastructure to scale community outreach and operational efficiency.",
-  },
-  {
-    role: "Top 10 Finalist",
-    company: "Adobe Express Hackathon",
-    location: "Remote",
-    date: "2023",
-    description:
-      "Engineered a scalable RAG-based add-on for Adobe Express, enabling generative AI workflows to automate complex design and content generation tasks at scale.",
-  },
-  {
-    role: "Finalist",
-    company: "The Economic Times Hackathon",
-    location: "Remote",
-    date: "2023",
-    description:
-      "Developed 'Drishti', a geospatial global energy supply chain tracker utilizing multi-variable constraint optimization algorithms to visualize and predict supply chain vulnerabilities.",
+      "During COVID-19, helped 200+ people reach hospital beds and oxygen by coordinating 500+ students, teachers and parents to verify and route leads.",
   },
 ];
