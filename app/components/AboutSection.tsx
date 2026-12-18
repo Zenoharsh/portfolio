@@ -23,13 +23,13 @@ export default function AboutSection() {
           className="space-y-6 text-ink/75 text-sm md:text-base leading-relaxed"
         >
           <p>
-            Hi, I’m <strong className="text-ink">Harsh Raj</strong>, a passionate software engineer specializing in scalable full-stack development and generative AI architectures.
+            Hi, I’m <strong className="text-ink">Harsh Raj</strong>, an AI and backend engineer. I like making models and systems work under real constraints: small GPUs, no internet, one server.
           </p>
           <p>
-            I am a dual-degree student, pursuing a <strong className="text-ink">B.Tech at Netaji Subhas University of Technology (NSUT)</strong> and a <strong className="text-ink">BS at IIT Madras</strong>. I thrive at the intersection of research and engineering, building systems that don't just work, but scale gracefully under heavy constraints.
+            I am a dual-degree student, pursuing a <strong className="text-ink">B.Tech at Netaji Subhas University of Technology (NSUT)</strong> and a <strong className="text-ink">BS at IIT Madras</strong>. My B.Tech project became a first-author paper at IEEE IITCEE 2027, on running vision-language models on edge GPUs.
           </p>
           <p>
-            Previously, I worked as a Software Engineering and Gen-AI Intern at the Dattopant Thengadi Foundation. I've also co-founded HASI Patna and actively compete in premier hackathons, including reaching the top 10 at Adobe and finals at the Economic Times Hackathon.
+            I’ve built an offline fleet app for an Indian Army battalion, shipped a production RAG chatbot at the Dattopant Thengadi Foundation, reached the top 10 at Adobe’s add-on hackathon and the finals of the Economic Times AI Hackathon. I also co-founded HASI Patna, which helped 200+ people reach hospital beds and oxygen during COVID-19.
           </p>
           
           <div className="pt-4 grid grid-cols-2 gap-4">

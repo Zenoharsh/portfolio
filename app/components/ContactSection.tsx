@@ -43,7 +43,7 @@ export default function ContactSection() {
           Get in Touch
         </h2>
         <p className="text-ink/75 mt-6 max-w-lg mx-auto">
-          Currently open to new opportunities for Summer 2027 or freelance collaborations. Let's build something extraordinary together.
+          Open to full-time AI, backend and ML engineering roles and internships, starting now. On-site anywhere in India, including Bengaluru, or remote.
         </p>
       </div>
 
