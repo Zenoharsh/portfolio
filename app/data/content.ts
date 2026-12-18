@@ -141,10 +141,10 @@ export const projects: Project[] = [
   {
     id: "fairlens",
     title: "Fairlens",
-    description: "An open-source bias detection and fairness evaluation framework for machine learning models, ensuring equitable AI deployment.",
+    description: "Hackathon project co-built with Ujjwal: an open-source bias detection and fairness evaluation framework for machine learning models.",
     image: "/premium_abstract_1_1788374772599.jpg",
     tags: ["AI / ML", "Python", "Data Science"],
-    filterIds: ["aiml"],
+    filterIds: ["aiml", "hackathon"],
     href: "https://github.com/Zenoharsh/fairlens",
     githubUrl: "https://github.com/Zenoharsh/fairlens",
   },
