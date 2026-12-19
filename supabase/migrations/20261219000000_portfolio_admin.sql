@@ -1,5 +1,6 @@
 -- Portfolio admin: projects, screenshots and contact messages.
--- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
+-- Applied automatically by the Supabase GitHub integration when merged to main,
+-- or run by hand: Dashboard → SQL Editor → New query → paste → Run.
 -- Safe to re-run: every statement checks before it creates.
 
 -- ─── Admins ─────────────────────────────────────────────────────────────
@@ -89,6 +90,17 @@ create policy "admins update messages" on public.messages
 drop policy if exists "admins delete messages" on public.messages;
 create policy "admins delete messages" on public.messages
   for delete to authenticated using (public.is_admin());
+
+-- ─── Data API access ────────────────────────────────────────────────────
+-- Explicit grants, so this works even with "grant API access automatically" off.
+-- Row level security above still decides which rows each role can touch.
+grant usage on schema public to anon, authenticated;
+grant select on public.projects to anon, authenticated;
+grant insert, update, delete on public.projects to authenticated;
+grant insert on public.messages to anon, authenticated;
+grant select, update, delete on public.messages to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
 
 -- ─── Screenshot storage ─────────────────────────────────────────────────
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
