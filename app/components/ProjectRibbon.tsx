@@ -1,30 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "../data/content";
+import { projects as builtInProjects, type Project } from "../data/content";
 import { showProject } from "../lib/actions";
 
-// Only projects with a real screenshot go on the ribbon.
-const SHOTS = projects.filter((p) => !p.image.includes("premium_abstract"));
-
-// cards around the full ring: a whole number of laps so neighbours never repeat early
-const SLOTS = SHOTS.length * Math.max(3, Math.round(36 / SHOTS.length));
-const STEP = 360 / SLOTS;
 const AUTO_SPEED = 3.2; // degrees per second
-const VISIBLE_ARC = 80;
-const TILT = 7; // degrees: look slightly down onto the ring // cards beyond this angle fade out
+const VISIBLE_ARC = 80; // cards beyond this angle fade out
+const TILT = 7; // degrees: look slightly down onto the ring
 
-const cards = Array.from({ length: SLOTS }, (_, i) => ({
-  slot: i,
-  project: SHOTS[i % SHOTS.length],
-  primary: i < SHOTS.length, // only the first lap is focusable / announced
-}));
+function buildRing(projects: Project[]) {
+  // Only projects with a real screenshot go on the ribbon.
+  const shots = projects.filter((p) => !p.image.includes("premium_abstract"));
+  const n = Math.max(1, shots.length);
+  // Cards around the full ring: a whole number of laps so neighbours never repeat early
+  const slots = n * Math.max(3, Math.round(36 / n));
+  const cards = shots.length
+    ? Array.from({ length: slots }, (_, i) => ({
+        slot: i,
+        project: shots[i % n],
+        primary: i < n, // only the first lap is focusable / announced
+      }))
+    : [];
+  return { SHOTS: shots, STEP: 360 / slots, cards };
+}
 
 const norm = (deg: number) => ((((deg + 180) % 360) + 360) % 360) - 180;
 
-export default function ProjectRibbon() {
+export default function ProjectRibbon({ projects = builtInProjects }: { projects?: Project[] }) {
+  const { SHOTS, STEP, cards } = useMemo(() => buildRing(projects), [projects]);
   const stageRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -52,7 +57,7 @@ export default function ProjectRibbon() {
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [STEP]);
 
   // Animation loop: auto-spin, drag inertia, focus easing; writes styles directly.
   useEffect(() => {
@@ -114,7 +119,7 @@ export default function ProjectRibbon() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [radius]);
+  }, [radius, SHOTS, STEP, cards]);
 
   const onPointerDown = (e: React.PointerEvent) => {
     const s = state.current;
@@ -150,6 +155,8 @@ export default function ProjectRibbon() {
   const cardW = radius ? Math.round(radius * ((STEP * Math.PI) / 180) * 0.88) : 0;
   const cardH = Math.round(cardW * 0.68);
   const current = SHOTS[front];
+
+  if (!current) return null;
 
   return (
     <div className="w-full select-none">

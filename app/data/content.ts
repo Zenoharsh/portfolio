@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   description: string;
   image: string; // Fallback or main image
+  gallery?: string[]; // Extra screenshots (first is the cover)
   video?: string; // Optional video URL (.mp4, .webm)
   tags: string[];
   filterIds: string[]; // Maps to skill tag ids

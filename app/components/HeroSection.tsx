@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import HeroTerminal from "./HeroTerminal";
 import Magnetic from "./Magnetic";
 import ProjectRibbon from "./ProjectRibbon";
+import type { Project } from "../data/content";
 
 /* ─── Inline brand SVG icons ─── */
 function GithubIcon({
@@ -78,7 +79,7 @@ const socials = [
   },
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ projects }: { projects?: Project[] }) {
   const words = ["Blending", "code", "and", "intelligence."];
 
   const facts = [
@@ -124,7 +125,7 @@ export default function HeroSection() {
 
       {/* Curved project ribbon (breaks out of the page padding) */}
       <div className="hero-subtitle relative mt-6 md:mt-4 self-stretch -mx-6 lg:-mx-12 xl:-mx-20">
-        <ProjectRibbon />
+        <ProjectRibbon projects={projects} />
       </div>
 
       {/* Bottom row: actions | facts */}

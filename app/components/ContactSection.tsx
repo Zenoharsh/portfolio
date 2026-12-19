@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Mail, ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
 import Image from "next/image";
+import { getSupabase } from "../lib/supabase";
 
 export default function ContactSection() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -11,30 +11,36 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
 
-    const formData = new FormData(e.currentTarget);
-    // TODO: Replace with your actual Web3Forms Access Key
-    formData.append("access_key", "71d5db85-a3c7-415d-a99d-836ae6243572");
-    formData.append("subject", "New Contact from Portfolio");
+    // 1. Email notification (Web3Forms)
+    const sendEmail = async () => {
+      const body = new FormData(form);
+      body.append("access_key", "71d5db85-a3c7-415d-a99d-836ae6243572");
+      body.append("subject", "New Contact from Portfolio");
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || "Email failed");
+    };
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await response.json();
-      if (data.success) {
-        setStatus("success");
-        (e.target as HTMLFormElement).reset();
-        setTimeout(() => setStatus("idle"), 5000);
-      } else {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 5000);
-      }
-    } catch (error) {
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
-    }
+    // 2. Saved to the admin inbox (Supabase), when configured
+    const saveToInbox = async () => {
+      const supabase = getSupabase();
+      if (!supabase) throw new Error("Inbox not configured");
+      const { error } = await supabase.from("messages").insert({ name, email, message });
+      if (error) throw error;
+    };
+
+    // Succeeds if either channel delivered the message
+    const results = await Promise.allSettled([sendEmail(), saveToInbox()]);
+    const delivered = results.some((r) => r.status === "fulfilled");
+    setStatus(delivered ? "success" : "error");
+    if (delivered) form.reset();
+    setTimeout(() => setStatus("idle"), 5000);
   };
   return (
     <section id="contact" className="py-24 relative z-10 max-w-4xl mx-auto px-6">
@@ -56,9 +62,9 @@ export default function ContactSection() {
               <Image src="/pfp.jpg" alt="Harsh Raj" fill sizes="56px" className="object-cover" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-ink mb-1">Let's Connect</h3>
+              <h3 className="text-2xl font-bold text-ink mb-1">Let&apos;s Connect</h3>
               <p className="text-ink/75 text-xs">
-                I'm always open to discussing system architecture, generative AI, or new engineering challenges.
+                I&apos;m always open to discussing system architecture, generative AI, or new engineering challenges.
               </p>
             </div>
           </div>
