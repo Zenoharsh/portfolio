@@ -18,7 +18,7 @@ import { themeInitScript } from "./lib/theme";
 export const metadata: Metadata = {
   title: "Harsh Raj — Full-Stack & AI Developer",
   description:
-    "Portfolio of Harsh Raj — Full-Stack & AI Developer. Available for work.",
+    "Portfolio of Harsh Raj, AI and backend engineer. First-author paper at IEEE IITCEE 2027. Open to full-time roles.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

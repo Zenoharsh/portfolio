@@ -82,10 +82,10 @@ export default function HeroSection() {
   const words = ["Blending", "code", "and", "intelligence."];
 
   const facts = [
+    { value: "IEEE \u201927", label: "First-author paper" },
     { value: "Top 10", label: "Adobe Add-on Hackathon" },
     { value: "Finalist", label: "ET Hackathon" },
     { value: "NSUT + IITM", label: "Dual degree" },
-    { value: "Co-founder", label: "HASI Patna" },
   ];
 
   return (
@@ -98,7 +98,7 @@ export default function HeroSection() {
       <div className="flex items-center gap-6 mb-8 text-[11px] font-medium tracking-[0.2em] uppercase text-ink/60">
         <span className="flex items-center gap-2">
           <span className="h-1 w-1 rounded-full bg-ink/30" />
-          B.Tech Undergrad
+          Final-year B.Tech · Open to work
         </span>
         <span className="flex items-center gap-2">
           <span className="h-1 w-1 rounded-full bg-accent" />
@@ -127,15 +127,10 @@ export default function HeroSection() {
         <ProjectRibbon />
       </div>
 
-      {/* Bottom row: intro + actions | facts */}
-      <div className="hero-subtitle mt-10 md:mt-14 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-end">
-        <div className="max-w-[520px]">
-          <p className="text-[15px] md:text-[17px] leading-relaxed text-ink/70">
-            I build scalable full-stack applications and AI-powered interfaces
-            that merge design precision with engineering depth.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-4 mt-7">
+      {/* Bottom row: actions | facts */}
+      <div className="hero-subtitle mt-10 md:mt-14 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-center">
+        <div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
             <Magnetic strength={0.25}>
               <a
                 href="mailto:harsh.dev4u@gmail.com"
