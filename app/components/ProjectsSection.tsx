@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Globe, ChevronLeft, ChevronRight } from "lucide-react";
-import { projects, skills } from "../data/content";
+import { projects as builtInProjects, skills, type Project } from "../data/content";
 import { PROJECT_EVENT } from "../lib/actions";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 
@@ -15,7 +15,7 @@ function GithubIcon({ size = 17, className = "" }: { size?: number; className?: 
   );
 }
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ projects = builtInProjects }: { projects?: Project[] }) {
   const [activeTag, setActiveTag] = useState("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -42,7 +42,7 @@ export default function ProjectsSection() {
     };
     window.addEventListener(PROJECT_EVENT, handleShow);
     return () => window.removeEventListener(PROJECT_EVENT, handleShow);
-  }, []);
+  }, [projects]);
 
   // Track visibility so arrow keys only drive the carousel while it's on screen
   useEffect(() => {
@@ -111,6 +111,12 @@ export default function ProjectsSection() {
   const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
 
   const activeProject = filteredProjects[currentIndex];
+
+  // Extra screenshots for the active project (uploaded from /admin)
+  const [shot, setShot] = useState({ id: "", index: 0 });
+  const gallery = activeProject?.gallery ?? [];
+  const shotIndex = shot.id === activeProject?.id ? shot.index : 0;
+  const activeImage = gallery[shotIndex] ?? activeProject?.image;
 
   return (
     <motion.section
@@ -188,9 +194,9 @@ export default function ProjectsSection() {
                   className="relative w-full lg:w-[55%] h-[40vh] lg:h-full bg-ink/[0.04] border-b lg:border-b-0 lg:border-r border-ink/10 overflow-hidden flex items-center justify-center"
                 >
                   {/* Blurred background copy for dynamic sizing padding */}
-                  {activeProject.image && !activeProject.video && (
+                  {activeImage && !activeProject.video && (
                     <Image 
-                      src={activeProject.image} 
+                      src={activeImage} 
                       alt="" 
                       fill 
                       sizes="(min-width: 1024px) 55vw, 100vw"
@@ -213,7 +219,7 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <Image
-                      src={activeProject.image}
+                      src={activeImage}
                       alt={activeProject.title}
                       fill
                       sizes="(min-width: 1024px) 55vw, 100vw"
@@ -222,6 +228,28 @@ export default function ProjectsSection() {
                     />
                   )}
                   </motion.div>
+
+                  {gallery.length > 1 && (
+                    <div
+                      className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2 rounded-full bg-surface/90 border border-ink/10 p-1.5"
+                      onPointerDown={(e) => e.stopPropagation()}
+                    >
+                      {gallery.map((src, i) => (
+                        <button
+                          key={src}
+                          type="button"
+                          aria-label={`Screenshot ${i + 1} of ${gallery.length}`}
+                          aria-pressed={i === shotIndex}
+                          onClick={() => setShot({ id: activeProject.id, index: i })}
+                          className={`relative h-8 w-12 overflow-hidden rounded-md border transition-colors cursor-pointer ${
+                            i === shotIndex ? "border-accent" : "border-ink/15 opacity-70 hover:opacity-100"
+                          }`}
+                        >
+                          <Image src={src} alt="" fill sizes="48px" className="object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* RIGHT SIDE: Content */}

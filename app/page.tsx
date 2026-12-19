@@ -7,8 +7,13 @@ import ResumeSection from "./components/ResumeSection";
 import ContactSection from "./components/ContactSection";
 import AnimatedSection from "./components/AnimatedSection";
 import CommandPalette from "./components/CommandPalette";
+import { projects as builtInProjects } from "./data/content";
+import { fetchDbProjects, mergeProjects } from "./lib/projects-db";
 
-export default function Home() {
+export default async function Home() {
+  // Projects added from /admin, merged with the built-in list
+  const projects = mergeProjects(builtInProjects, await fetchDbProjects());
+
   return (
     <main className="flex min-h-screen bg-transparent overflow-x-hidden pt-20">
       {/* ─── Content Area ─── */}
@@ -19,7 +24,7 @@ export default function Home() {
 
         {/* Content container */}
         <div className="flex-1 w-full max-w-[1400px] mx-auto">
-          <HeroSection />
+          <HeroSection projects={projects} />
           
           <AnimatedSection delay={0.1}>
             <AboutSection />
@@ -29,7 +34,7 @@ export default function Home() {
             <ExperienceSection />
           </AnimatedSection>
           
-          <ProjectsSection />
+          <ProjectsSection projects={projects} />
           
           <AnimatedSection delay={0.1}>
             <ResumeSection />

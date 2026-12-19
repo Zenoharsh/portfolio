@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   description: string;
   image: string; // Fallback or main image
+  gallery?: string[]; // Extra screenshots (first is the cover)
   video?: string; // Optional video URL (.mp4, .webm)
   tags: string[];
   filterIds: string[]; // Maps to skill tag ids
@@ -27,10 +28,10 @@ export const projects: Project[] = [
     id: "edge-vlm-paper",
     title: "Edge VLM: 4-bit Mixture-of-LoRA Experts (IEEE IITCEE 2027)",
     description: "First-author paper, accepted at IEEE IITCEE 2027. Distilled Qwen2-VL-2B into sequence-routed Mixture-of-LoRA experts on a 4-bit base: it scored 79.6 vs 76.8 for the full-precision model on chart and document reasoning (p = 0.01, 3 seeds) and cut peak GPU memory 55% (4.2 to 1.9 GB), so it runs on a 4 GB GTX 1650 where the original does not fit. Compared NF4, HQQ and MoPEQ quantisation with paired-bootstrap significance tests.",
-    image: "/premium_abstract_2_1788374786176.jpg",
+    image: "/moe-lora.webp",
     tags: ["PyTorch", "LoRA", "Quantisation", "Distillation"],
     filterIds: ["research", "aiml"],
-    href: "https://github.com/Zenoharsh/BTP",
+    href: "https://github.com/Zenoharsh/BTP/blob/main/paper/paper_camera_ready.pdf",
     githubUrl: "https://github.com/Zenoharsh/BTP",
   },
   {

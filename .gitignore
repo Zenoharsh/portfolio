@@ -44,3 +44,7 @@ next-env.d.ts
 .claude/skills/
 skills-lock.json
 .taste-skill/
+
+# Supabase local CLI state
+supabase/.temp/
+supabase/.branches/

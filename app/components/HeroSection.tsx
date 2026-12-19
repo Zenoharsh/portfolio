@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import HeroTerminal from "./HeroTerminal";
 import Magnetic from "./Magnetic";
 import ProjectRibbon from "./ProjectRibbon";
+import type { Project } from "../data/content";
 
 /* ─── Inline brand SVG icons ─── */
 function GithubIcon({
@@ -78,7 +79,7 @@ const socials = [
   },
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ projects }: { projects?: Project[] }) {
   const words = ["Blending", "code", "and", "intelligence."];
 
   const facts = [
@@ -124,19 +125,13 @@ export default function HeroSection() {
 
       {/* Curved project ribbon (breaks out of the page padding) */}
       <div className="hero-subtitle relative mt-6 md:mt-4 self-stretch -mx-6 lg:-mx-12 xl:-mx-20">
-        <ProjectRibbon />
+        <ProjectRibbon projects={projects} />
       </div>
 
-      {/* Bottom row: intro + actions | facts */}
-      <div className="hero-subtitle mt-10 md:mt-14 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-end">
-        <div className="max-w-[520px]">
-          <p className="text-[15px] md:text-[17px] leading-relaxed text-ink/70">
-            I build AI systems and the backends around them: a 4-bit
-            vision-language model that runs on a 4 GB GPU, an offline app for an
-            Indian Army battalion, and RAG chatbots in production.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-4 mt-7">
+      {/* Bottom row: actions | facts */}
+      <div className="hero-subtitle mt-10 md:mt-14 w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-16 items-center">
+        <div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
             <Magnetic strength={0.25}>
               <a
                 href="mailto:harsh.dev4u@gmail.com"
