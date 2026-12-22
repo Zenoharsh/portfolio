@@ -27,7 +27,7 @@ export const projects: Project[] = [
   {
     id: "edge-vlm-paper",
     title: "Edge VLM: 4-bit Mixture-of-LoRA Experts (IEEE IITCEE 2027)",
-    description: "First-author paper, accepted at IEEE IITCEE 2027. Distilled Qwen2-VL-2B into sequence-routed Mixture-of-LoRA experts on a 4-bit base: it scored 79.6 vs 76.8 for the full-precision model on chart and document reasoning (p = 0.01, 3 seeds) and cut peak GPU memory 55% (4.2 to 1.9 GB), so it runs on a 4 GB GTX 1650 where the original does not fit. Compared NF4, HQQ and MoPEQ quantisation with paired-bootstrap significance tests.",
+    description: "First-author paper, accepted at IEEE IITCEE 2027. Distilled Qwen2-VL-2B into sequence-routed Mixture-of-LoRA experts on a 4-bit base: it scored 79.6 vs 76.8 for the full-precision model on a chart, document and spatial reasoning test (p = 0.01, 3 seeds), with most of the gain on spatial questions, and cut peak GPU memory 55% (4.2 to 1.9 GB). A 4-bit NF4 version runs on a 4 GB GTX 1650 laptop GPU at 2.0 GB peak, where the original does not fit. Compared NF4, HQQ and MoPEQ quantisation with paired-bootstrap significance tests.",
     image: "/moe-lora.webp",
     tags: ["PyTorch", "LoRA", "Quantisation", "Distillation"],
     filterIds: ["research", "aiml"],
@@ -237,7 +237,7 @@ export const experiences = [
     location: "Bengaluru, India",
     date: "Accepted Dec 2026",
     description:
-      "4-bit Mixture-of-LoRA experts for vision-language models on edge GPUs, with Saurav Kumar, Rumeshi Mittal and Prof. Vicky Suri (NSUT). Beat the full-precision Qwen2-VL-2B on chart and document reasoning while using 55% less GPU memory. Presenting 21-22 Jan 2027.",
+      "4-bit Mixture-of-LoRA experts for vision-language models on edge GPUs, with Saurav Kumar, Rumeshi Mittal and Prof. Vicky Suri (NSUT). Beat the full-precision Qwen2-VL-2B on a chart, document and spatial reasoning test while using 55% less GPU memory. Presenting 21-22 Jan 2027.",
   },
   {
     role: "Freelance Software Developer",
